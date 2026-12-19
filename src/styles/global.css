@@ -25,7 +25,7 @@ svg { flex-shrink: 0; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; border-radius: 3px; }
 main:focus { outline: none; }
 .wrap { width: min(100% - 3rem, 1160px); margin-inline: auto; }
-.site-header { position: sticky; top: 0; z-index: 30; background: #0f1012f5; border-bottom: 1px solid #24262b; }
+.site-header { position: sticky; top: 0; z-index: 30; background: var(--color-ink); border-bottom: 1px solid #24262b; }
 .brand { font-size: 27px; font-weight: 800; letter-spacing: -.065em; line-height: 1; }
 .site-header nav a, .header-github { font-size: 13px; color: #c6c7cd; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--color-paper); }
@@ -48,7 +48,7 @@ main:focus { outline: none; }
 .button-primary:hover { background: #ff795b; color: var(--color-ink); }
 .button-secondary { border-color: #3b3d44; background: #17191d; }
 .button-secondary:hover { border-color: #71747f; background: #202329; }
-.install-note { font-size: 11px; line-height: 1.8; color: var(--color-muted); max-width: 470px; }
+.install-note { font-size: 12px; line-height: 1.8; color: var(--color-muted); max-width: 470px; }
 .install-note a { color: #c9cbd1; text-decoration: underline; text-underline-offset: 3px; }
 .connection { position: relative; isolation: isolate; overflow: hidden; min-width: 0; border: 1px solid #303238; border-radius: 14px; background: radial-gradient(ellipse at 64% 50%, #ff5a360c, transparent 65%), #121417; box-shadow: 0 24px 90px -60px #ff5a3638; animation: arrive 1s .1s var(--ease) both; }
 .connection-grid { position: absolute; z-index: -1; inset: 0; background-image: radial-gradient(#5e616b66 .65px, transparent .65px); background-size: 18px 18px; mask-image: linear-gradient(transparent, black 30%, black 70%, transparent); }
@@ -72,7 +72,7 @@ main:focus { outline: none; }
 .product-bar { font-size: 11px; padding: 12px 18px; background: #191b1f; border-bottom: 1px solid var(--color-rule); color: #b7b9c1; }
 .product-frame picture { display: block; overflow: hidden; }
 .product-frame picture img { display: block; width: 100%; }
-.product-frame figcaption, .setup-figure figcaption { padding: 12px 18px; background: #17191d; font-size: 10px; color: #a3a6ae; border-top: 1px solid var(--color-rule); }
+.product-frame figcaption, .setup-figure figcaption { padding: 12px 18px; background: #17191d; font-size: 11px; color: #a3a6ae; border-top: 1px solid var(--color-rule); }
 .provider-strip { font-size: 11px; color: var(--color-muted); }
 .provider-strip div { color: #c9cbd1; font-size: 13px; font-weight: 550; }
 .section-band { background: #131518; border-block: 1px solid #292b31; }
@@ -82,8 +82,16 @@ main:focus { outline: none; }
 .mode-panel { background: #191b1f; }
 .mode-panel > svg { color: #ff9179; }
 .mode-panel p, .feature-item p { font-size: 14px; line-height: 1.85; max-width: 485px; }
-.capability-chip { border: 1px solid #3d4048; border-radius: 5px; padding: 4px 8px; font-size: 10px; color: #c5c7cf; }
+.capability-chip { border: 1px solid #3d4048; border-radius: 5px; padding: 4px 8px; font-size: 11px; color: #c5c7cf; }
 .feature-item > svg { color: #c2c5ce; }
+.eyebrow { font-size: 12px; font-weight: 600; color: #ff9d88; }
+.highlight-grid { background: var(--color-rule); }
+.highlight-item { background: #191b1f; }
+.highlight-item > svg { color: #ff9179; }
+.highlight-item p { font-size: 14px; line-height: 1.8; color: var(--color-muted); }
+.also-list { color: #c9cbd1; }
+.also-list svg { color: #ff9d88; }
+.also-list code { font-family: var(--font-mono); font-size: .85em; color: #e6d6d1; overflow-wrap: anywhere; background: #24252b; padding: 2px 4px; border-radius: 3px; }
 .workflow li { display: flex; align-items: flex-start; gap: 18px; }
 .step-number { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border: 1px solid #444750; border-radius: 50%; color: #d4d5da; font-size: 11px; }
 .workflow h3 { font-size: 14px; font-weight: 650; margin-bottom: 5px; }
@@ -138,7 +146,7 @@ main:focus { outline: none; }
   .wrap { width: min(100% - 2.5rem, 1160px); }
   .product-frame picture { max-height: none; }
   .product-bar { font-size: 10px; padding: 10px 12px; }
-  .product-frame figcaption { font-size: 9px; }
+  .product-frame figcaption { font-size: 10px; }
   .provider-strip { justify-content: center; text-align: center; }
   .provider-strip div { justify-content: center; }
   .hero-title { font-size: clamp(3.45rem, 13vw, 5rem); }

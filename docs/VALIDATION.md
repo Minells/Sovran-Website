@@ -1,5 +1,8 @@
 # Implementation and validation report
 
+> **Historical record.** This report describes the first version of the website and the extension at 0.1.0. Pages
+> has since been configured and the site is live. For the current setup, see the [README](../README.md).
+
 Validated on **6 November 2026**. Implementation and validation were completed locally before publication approval.
 The owner subsequently authorized the website's first commit and push to `main`, and the extension documentation
 commit and push to `feature/website`. The owner will open the extension pull request. No releases, repository

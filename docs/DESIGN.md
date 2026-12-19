@@ -18,16 +18,18 @@ self-hosted Manrope for readable, compact headings and body copy, with the syste
 ## Layout
 
 Left-aligned editorial hero paired with a connection diagram: the bracketed dot connects directly to the three
-places the user's model can run. A wide, original repository screenshot follows. Feature rows alternate quiet text,
+places the user's model can run. A wide, original repository screenshot follows, then a band with the current
+release's highlights (`src/lib/highlights.ts`). Feature rows alternate quiet text,
 screenshots, and compact utility cards. Documentation uses a sticky contents rail and a comfortable reading width.
 
 ```
-logo              features  documentation  community     github
+logo   what's new  features  documentation  community     github
 Own your          local ──┐
 intelligence.     hosted ─┼── [ • ] ── VS Code
 description       gateway┘
-install / source
+download vX.Y.Z / source
 ──────────────── original product screenshot ────────────────
+what's new in X.Y   six highlights + "also in" list
 model choice      read → plan → review → apply
 recovery          original screenshot + explanation
 open source      contribution / license / source
