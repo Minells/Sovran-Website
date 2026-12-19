@@ -1,14 +1,33 @@
 ---
 import '@fontsource-variable/manrope';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { GitFork, Menu, X, ArrowUpRight } from '@lucide/astro';
 import { project, source, withBase } from '../lib/project';
+import { latestRelease } from '../lib/release';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title = 'Own your intelligence.', description = project.description, noindex = false } = Astro.props;
 const pageTitle = `${title} | SOVRAN`;
 const canonical = new URL(noindex ? withBase('404.html') : Astro.url.pathname, Astro.site).href;
 const socialImage = new URL(withBase('og.png'), Astro.site).href;
+const release = await latestRelease();
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Sovran',
+  description: project.description,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux (VS Code 1.95 or later)',
+  softwareVersion: release.version,
+  datePublished: release.date,
+  downloadUrl: release.url,
+  license: 'https://opensource.org/licenses/MIT',
+  codeRepository: project.repository,
+  url: new URL(withBase(), Astro.site).href,
+  isAccessibleForFree: true,
+});
 const navigation = [
+  ['What’s new', withBase('#whats-new')],
   ['Features', withBase('#features')],
   ['Documentation', withBase('documentation/')],
   ['Community', withBase('community/')],
@@ -23,6 +42,7 @@ const navigation = [
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
@@ -43,6 +63,7 @@ const navigation = [
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content="SOVRAN. Own your intelligence. An open-source coding agent for the models you control." />
     <title>{pageTitle}</title>
+    {!noindex && <script type="application/ld+json" set:html={structuredData} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -79,6 +100,7 @@ const navigation = [
           <a href={withBase('community/')}>Community</a><a href={`${project.repository}/issues`}>Issues</a>
           <a href={source('SECURITY.md')}>Security</a><a href={source('LICENSE')}>MIT license</a>
           <a href={project.websiteRepository}>Website source</a><a href={source('CHANGELOG.md')}>Changelog</a>
+          <a href={project.releases}>Releases</a>
         </div>
       </div>
     </footer>

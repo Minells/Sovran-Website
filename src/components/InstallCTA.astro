@@ -1,13 +1,15 @@
 ---
-import { ArrowUpRight, Download, GitFork } from '@lucide/astro';
+import { Download, GitFork } from '@lucide/astro';
 import { project, withBase } from '../lib/project';
+import { formatDate, latestRelease } from '../lib/release';
 interface Props { compact?: boolean; }
 const { compact = false } = Astro.props;
+const release = await latestRelease();
 ---
 <div>
   <div class="flex flex-wrap gap-3">
-    <a class="button button-primary" href={project.marketplace}><Download size={18} aria-hidden="true" /> Install from Marketplace <ArrowUpRight size={16} aria-hidden="true" /></a>
+    <a class="button button-primary" href={release.vsix}><Download size={18} aria-hidden="true" /> Download v{release.version}<span class="sr-only"> VSIX</span></a>
     <a class="button button-secondary" href={project.repository}><GitFork size={18} aria-hidden="true" /> Explore GitHub</a>
   </div>
-  {!compact && <p class="install-note mt-4">Preview software · VS Code 1.95+<br />Marketplace publication is pending in the project docs. <a href={withBase('documentation/#installation')}>Build and install a VSIX</a>.</p>}
+  {!compact && <p class="install-note mt-4"><a href={release.url}>Sovran {release.version}</a>, released {formatDate(release.date)} · VS Code 1.95+<br />Install the VSIX from GitHub Releases. The Marketplace listing is not published yet. <a href={withBase('documentation/#installation')}>Installation steps</a></p>}
 </div>
