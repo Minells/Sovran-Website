@@ -1,15 +1,15 @@
 # SOVRAN website
 
 The official static website for [SOVRAN](https://github.com/Minells/sovran), an open-source VS Code coding agent for
-user-controlled models. Built for GitHub Pages at **<https://minells.github.io/Sovran-Website/>**.
+user-controlled models. Live on GitHub Pages at **<https://minells.github.io/Sovran-Website/>**.
 
-The URL becomes available after the owner enables Pages and pushes this repository. Marketplace publication is
-marked pending in the extension documentation; the site includes the manifest-derived listing URL and a source/VSIX
-installation path. Update that availability note only after confirming publication.
+The extension is distributed as a VSIX on [GitHub Releases](https://github.com/Minells/sovran/releases). Its
+Marketplace listing is not published yet; update the install notes in `src/components/InstallCTA.astro` and
+`src/pages/documentation.astro` only after confirming publication.
 
 ## Stack
 
-- Astro 7, static output, strict TypeScript 6 (compatible with the Astro checker)
+- Astro 7, static output, strict TypeScript 6 (the Astro checker does not accept TypeScript 7 yet)
 - Tailwind CSS 4 through the official Vite plugin, custom CSS design tokens and animation
 - Lucide SVG icons, self-hosted Manrope, existing SOVRAN logo and screenshots
 - GitHub Actions and GitHub Pages; no backend or runtime framework
@@ -38,13 +38,31 @@ Astro 7 starts development and preview servers in the background. Use `npx astro
 Generated image assets are committed, so the regular build does not need fonts or images from another repository.
 See [asset provenance](docs/ASSETS.md) and [design decisions](docs/DESIGN.md).
 
+## Release data
+
+The download button, the version shown next to it, the installation command and the structured data come from the
+extension's latest GitHub release, read once per build from the GitHub API (`src/lib/release.ts`). Only a published
+`vX.Y.Z` release with a `sovran-X.Y.Z.vsix` asset is accepted.
+
+| Variable | Effect |
+|---|---|
+| `GITHUB_TOKEN` | Optional. Raises the API rate limit; CI passes the workflow's read-only token |
+| `SOVRAN_RELEASE_REQUIRED=1` | Fail the build when the release cannot be read. CI sets it, so a deploy never shows an older version |
+| `SOVRAN_RELEASE_OFFLINE=1` | Skip the request and use `pinnedRelease`, for offline builds |
+
+Without either flag, a failed request logs a warning and the build uses `pinnedRelease`.
+
+The **What's new** section is written by hand in `src/lib/highlights.ts`, from the extension's `CHANGELOG.md`. When a
+new minor release ships, update that file and `pinnedRelease`, and check the documentation page against the
+extension's README and user guide. Do not describe roadmap items as available features.
+
 ## Structure
 
 ```text
 src/components/    shared CTA and direct-connection illustration
-src/layouts/       navigation, footer, metadata, accessible mobile menu
+src/layouts/       navigation, footer, metadata, structured data, accessible mobile menu
 src/pages/         homepage, documentation, community, 404, robots endpoint
-src/lib/           verified project URLs and base-path helper
+src/lib/           project URLs, base-path helper, release data, release highlights
 src/styles/        Tailwind, tokens, responsive styles, reduced-motion handling
 public/            original brand assets, screenshot variants, favicons, social image
 scripts/           deterministic image generation and built-output validation
@@ -53,16 +71,16 @@ scripts/           deterministic image generation and built-output validation
 
 ## Deployment
 
-One-time owner configuration, after reviewing and pushing:
+Pages is configured to deploy from GitHub Actions. The **Build and deploy website** workflow runs:
 
-1. In **Minells/Sovran-Website → Settings → Pages**, select **Build and deployment → Source → GitHub Actions**.
-2. Ensure Actions are allowed for the repository. If needed, allow the standard `github-pages` deployment environment
-   to deploy from `main`.
-3. Push to `main`, or run **Build and deploy website** manually from `main`.
+- on pull requests: `npm ci --ignore-scripts`, `npm audit --audit-level=high` and `npm run verify`, with read-only
+  permissions;
+- on pushes to `main`: the same checks, then it uploads `dist` and deploys it in a separate job with `pages: write`
+  and `id-token: write`;
+- every Monday, and on demand from `main`: a rebuild and deploy, so the download button follows new extension
+  releases without a commit. Scheduled runs skip the audit step.
 
-Pull requests run `npm ci --ignore-scripts` and `npm run verify` with read-only permissions. Pushes to `main` run the
-same checks, upload `dist`, and deploy in a separate job with `pages: write` and `id-token: write`. A failed build blocks
-deployment. No personal access token, third-party host, or paid service is needed.
+A failed build blocks deployment. No personal access token, third-party host, or paid service is needed.
 
 `astro.config.mjs` deliberately sets `site: https://minells.github.io` and `base: /Sovran-Website`, matching the actual
 case-sensitive repository name. `withBase()` prefixes internal page/asset links. The generated canonical, Open Graph,
@@ -73,6 +91,11 @@ The workflow follows the [Astro GitHub Pages guide](https://docs.astro.build/en/
 [Pages artifact](https://github.com/actions/upload-pages-artifact) and
 [deployment actions](https://github.com/actions/deploy-pages).
 
+## Dependencies
+
+Dependabot opens one monthly pull request for minor and patch updates and separate ones for major updates. TypeScript
+majors are ignored until `@astrojs/check` accepts TypeScript 7; remove that entry from `.github/dependabot.yml` then.
+
 ## Relationship to the extension
 
 This is an independent repository. Extension code, packaging, settings, and tests live in
@@ -80,21 +103,9 @@ This is an independent repository. Extension code, packaging, settings, and test
 no extension source or dependencies are shared. The website builds with no sibling checkout.
 
 When product behavior changes, verify the extension source, update website documentation and screenshots, and keep
-the extension README consistent. Do not describe roadmap items as available features. Use GitHub Issues for project
-discussion; no GitHub Discussions link is assumed.
+the extension README consistent. Use GitHub Issues for project discussion; no GitHub Discussions link is assumed.
 
-## Review, commit, and push
-
-Review changes before committing. From this repository:
-
-```bash
-git status --short
-git add .
-git commit -m "feat: add official SOVRAN website and Pages deployment"
-git push -u origin main
-```
-
-For validation results and remaining release checks see [VALIDATION.md](docs/VALIDATION.md).
+The [initial implementation report](docs/VALIDATION.md) records how the first version was built and validated.
 
 ## License
 
